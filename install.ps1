@@ -61,7 +61,8 @@ $NewInstallPlaced = $false
 try {
     New-Item -ItemType Directory -Force -Path $TmpDir | Out-Null
 
-    $ZipName = "quarkdown-windows-x64.zip"
+    $Arch = if ((Get-CimInstance Win32_Processor).Architecture -eq 12) { "aarch64" } else { "x64" }
+    $ZipName = "quarkdown-windows-$Arch.zip"
     if (-not $Tag) {
         $DownloadUrl = "https://github.com/iamgio/quarkdown/releases/latest/download/$ZipName"
     } else {
